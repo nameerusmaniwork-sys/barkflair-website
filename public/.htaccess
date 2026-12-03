@@ -25,6 +25,9 @@ RewriteRule ^video-editing[-a-z]*/?$ https://barkflair.com/short-form-video-edit
 RewriteRule ^(category|tag|author)/.*$ https://barkflair.com/blog/ [R=301,L]
 RewriteRule ^(19|20)[0-9][0-9]/.*$ https://barkflair.com/blog/ [R=301,L]
 
+# Old WordPress theme demo pages (widgets, sample content): gone for good, so Google drops them faster
+RewriteRule ^[a-z0-9-]+-widgets?/?$ - [G,L]
+
 # Branded "page not found" page
 ErrorDocument 404 /404.html
 
