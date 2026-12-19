@@ -20,6 +20,7 @@ RewriteRule ^contact[-a-z]*/?$ https://barkflair.com/#contact [R=301,L,NE]
 RewriteRule ^(about[-a-z]*|home|home-[0-9]+)/?$ https://barkflair.com/ [R=301,L]
 RewriteRule ^(digital-marketing|social-media|web-development|website-development|web-design|mobile-app|app-development|resource-augmentation|seo)[-a-z]*/?$ https://barkflair.com/#pricing [R=301,L,NE]
 RewriteRule ^services?/?$ https://barkflair.com/#services [R=301,L,NE]
+RewriteCond %{REQUEST_URI} !^/video-editing-miami/?$
 RewriteRule ^video-editing[-a-z]*/?$ https://barkflair.com/short-form-video-editing/ [R=301,L]
 # Old blog archives (categories, tags, authors, dates)
 RewriteRule ^(category|tag|author)/.*$ https://barkflair.com/blog/ [R=301,L]
