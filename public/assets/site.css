@@ -653,3 +653,10 @@ footer{border-top:1px solid var(--line);padding-block:40px}
 .wv-hero .wv-info{max-width:860px;margin:0 auto;width:100%}
 @media (max-width:860px){.wv-hero .wv-v .wv-player{max-width:min(400px,100%)}}
 @media (max-width:860px){.wv-hero .wv-facts dd{font-size:15px;overflow-wrap:anywhere}}
+
+/* payments */
+.pay-badges{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0}
+.pay-badges li{border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:9px 14px;font-weight:700;font-size:14px;letter-spacing:.02em;background:rgba(255,255,255,.04);color:#fff;line-height:1}
+.pay-badges.sm{margin:0;gap:6px}
+.pay-badges.sm li{font-size:11px;padding:6px 9px;border-radius:6px}
+.foot-pay{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding-block:18px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;opacity:.85}
