@@ -408,7 +408,8 @@
     // CONTACT FORM: handled by /contact.php on your hosting (emails you + saves to barkflair-leads.csv)
     var FORM_ENDPOINT='/contact.php';
     var btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
-    fetch(FORM_ENDPOINT,{method:'POST',body:new FormData(e.target),headers:{'Accept':'application/json'}})
+    var fdata=new FormData(e.target);try{fdata.append('visit_source',sessionStorage.getItem('bf_src')||'');fdata.append('first_page',sessionStorage.getItem('bf_land')||'');}catch(err){}
+    fetch(FORM_ENDPOINT,{method:'POST',body:fdata,headers:{'Accept':'application/json'}})
       .then(function(r){if(!r.ok)throw 0;
         out.hidden=false;out.textContent='Thanks, '+n.value.trim().split(' ')[0]+'! We got your project details and usually reply within a few hours.';e.target.reset();})
       .catch(function(){out.hidden=false;out.textContent='Something went wrong sending the form. Please email us at hello@barkflair.com.';})
@@ -423,9 +424,9 @@
     var m=location.search.match(/[?&]utm_source=([^&]+)/i),r='';
     if(m){r=decodeURIComponent(m[1]).toLowerCase();}
     else if(document.referrer){try{var h=new URL(document.referrer).hostname;if(h.indexOf(location.hostname)<0)r=h;}catch(e){}}
-    var map=[['instagram','instagram'],['facebook','facebook'],['fb.','facebook'],['google','google'],['bing','bing'],['whatsapp','whatsapp'],['upwork','upwork'],['linkedin','linkedin'],['youtube','youtube'],['tiktok','tiktok'],['chatgpt','chatgpt'],['openai','chatgpt']];
+    var map=[['gemini','gemini'],['copilot','copilot'],['perplexity','perplexity'],['claude','claude'],['instagram','instagram'],['facebook','facebook'],['fb.','facebook'],['google','google'],['bing','bing'],['whatsapp','whatsapp'],['upwork','upwork'],['linkedin','linkedin'],['youtube','youtube'],['tiktok','tiktok'],['chatgpt','chatgpt'],['openai','chatgpt']];
     src='direct';if(r){src='other';for(var i=0;i<map.length;i++){if(r.indexOf(map[i][0])>=0){src=map[i][1];break;}}}
-    try{sessionStorage.setItem('bf_src',src);}catch(e){}
+    try{sessionStorage.setItem('bf_src',src);sessionStorage.setItem('bf_land',location.pathname);}catch(e){}
   }
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;

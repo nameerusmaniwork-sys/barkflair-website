@@ -23,7 +23,7 @@ $page = (string)($_POST['page'] ?? '/');
 if (!preg_match('#^/[a-z0-9/_\-\.]{0,120}$#i', $page)) $page = '/';
 
 $src = strtolower((string)($_POST['src'] ?? ''));
-$known = ['instagram', 'facebook', 'google', 'bing', 'whatsapp', 'upwork', 'linkedin', 'youtube', 'tiktok', 'chatgpt', 'direct'];
+$known = ['instagram', 'facebook', 'google', 'bing', 'whatsapp', 'upwork', 'linkedin', 'youtube', 'tiktok', 'chatgpt', 'gemini', 'copilot', 'perplexity', 'claude', 'direct'];
 if (!in_array($src, $known, true)) $src = $src === '' ? 'direct' : 'other';
 
 $device = preg_match('/Mobi|iPhone|Android/i', $ua) ? 'mobile' : 'desktop';

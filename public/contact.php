@@ -38,6 +38,10 @@ $phone    = one_line(field('phone', 40));
 $services = one_line(field('services', 300));
 $volume   = one_line(field('videos_per_month', 80));
 $message  = field('message', 5000);
+$found    = one_line(field('found_us', 60));
+$vsrc     = one_line(field('visit_source', 40));
+$land     = one_line(field('first_page', 160));
+$origin   = 'Found us through: ' . ($found !== '' ? $found : 'not answered') . ' | Visit source: ' . ($vsrc !== '' ? $vsrc : 'unknown') . ' | First page: ' . ($land !== '' ? $land : 'unknown');
 $page     = one_line((string)($_SERVER['HTTP_REFERER'] ?? ''));
 $ip       = (string)($_SERVER['REMOTE_ADDR'] ?? '');
 
@@ -72,7 +76,7 @@ if ($fh) {
             fputcsv($fh, ['Date', 'Name', 'Email', 'Phone', 'Services', 'Videos per month', 'Message', 'Page']);
         }
         $safe = function ($v) { return preg_match('/^[=+\-@\t]/', $v) ? "'" . $v : $v; }; // stop spreadsheet formulas
-        $row = array_map($safe, [$when, $name, $email, '', $services, $volume, $message, $page]);
+        $row = array_map($safe, [$when, $name, $email, '', $services, $volume, trim($message . "\n[" . $origin . ']'), $page]);
         $row[3] = $phone !== '' ? ' ' . preg_replace('/[^0-9+()\-. ]/', '', $phone) : '';  // keeps +1 numbers as text
         fputcsv($fh, $row);
         fflush($fh);
@@ -95,7 +99,7 @@ $body .= "Services:          " . ($services !== '' ? $services : '-') . "\n";
 $body .= "Videos per month:  " . ($volume !== '' ? $volume : '-') . "\n\n";
 $body .= "Message:\n" . ($message !== '' ? $message : '-') . "\n\n";
 $body .= "----------------------------------------\n";
-$body .= "Sent: $when\nPage: $page\n";
+$body .= "$origin\nSent: $when\nPage: $page\n";
 
 $headers  = "From: BarkFlair Website <$SEND_FROM>\r\n";
 $headers .= "Reply-To: " . str_replace(['<', '>', '"'], '', $name) . " <$email>\r\n";
